@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog - Solvorry Premium Agency</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .page-header {
+            background: var(--maroon-gradient);
+            padding-top: 150px;
+            padding-bottom: 80px;
+            position: relative;
+            color: var(--white);
+        }
+        .header-content { max-width: 800px; margin: 0 auto; }
+        .page-header h1 {
+            font-size: 42px;
+            font-weight: 800;
+            margin: 20px 0;
+            color: var(--yellow-primary);
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.4);
+        }
+
+        /* Blog Button Hover */
+        .btn-text {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.3s;
+            font-weight: 600;
+            color: var(--maroon-primary);
+        }
+        .btn-text i {
+            transition: 0.3s;
+            font-size: 1.2rem;
+        }
+        .btn-text:hover {
+            color: var(--maroon-dark);
+            transform: translateX(5px);
+        }
+        .btn-text:hover i {
+            transform: translateX(3px);
+        }
+
+        .blog-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            gap: 20px;
+        }
+        .blog-search {
+            position: relative;
+            flex: 1;
+            max-width: 400px;
+        }
+        .blog-search i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray-400);
+        }
+        .blog-search input {
+            width: 100%;
+            padding: 12px 15px 12px 45px;
+            border: 1px solid var(--gray-200);
+            border-radius: 12px;
+            font-size: 14px;
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin-top: 60px;
+        }
+        .page-btn {
+            padding: 10px 20px;
+            border: 1px solid var(--gray-200);
+            border-radius: 10px;
+            background: var(--white);
+            color: var(--black);
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .page-btn:hover:not(:disabled) {
+            border-color: var(--maroon-primary);
+            color: var(--maroon-primary);
+        }
+        .page-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+        @media (max-width: 768px) {
+            .blog-header { flex-direction: column; align-items: stretch; }
+            .blog-search { max-width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Scroll & WA -->
+    <button class="top-scroll" id="topScroll"><i class="bi bi-arrow-up"></i></button>
+    <a href="https://wa.me/628123456789" class="wa-float" target="_blank"><i class="bi bi-whatsapp"></i></a>
+
+    <!-- Navbar -->
+    <nav class="navbar scrolled" id="mainNav">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <i class="bi bi-broadcast-pin"></i>
+                <span>Solvorry</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="about.html">Tentang</a></li>
+                <li><a href="portfolio.html">Portofolio</a></li>
+                <li><a href="blog.html" class="active">Blog</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <a href="contact.html" class="btn btn-yellow" style="padding: 10px 24px; font-size: 14px;">Let's talk <i class="bi bi-arrow-up-right"></i></a>
+            <div class="mobile-toggle"><i class="bi bi-list"></i></div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <header class="page-header">
+        <div class="container text-center">
+            <div class="header-content">
+                <div class="badge badge-light">Latest News</div>
+                <h1>Blog & Wawasan</h1>
+                <p>Bagikan pengetahuan kami seputar tren desain, pengembangan web, dan strategi pemasaran digital.</p>
+            </div>
+        </div>
+    </header>
+
+    <section class="blog section-padding" style="background: var(--white);">
+        <div class="container">
+            <div class="blog-header">
+                <h2>Semua Artikel</h2>
+                <div class="blog-search">
+                    <i class="bi bi-search"></i>
+                    <input type="text" id="blogSearch" placeholder="Cari artikel...">
+                </div>
+            </div>
+
+            <div class="blog-grid" id="blogGrid">
+                <article class="blog-card" data-title="modern ui trends to watch in 2026">
+                    <div class="blog-thumb"><img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=2344&auto=format&fit=crop" alt="News"></div>
+                    <div class="blog-body">
+                        <span class="blog-date">Januari 28, 2026</span>
+                        <h3>Modern UI Trends to Watch in 2026</h3>
+                        <a href="blog-ui-trends.html" class="btn-text">Selengkapnya <i class="bi bi-arrow-right-short"></i></a>
+                    </div>
+                </article>
+                <article class="blog-card" data-title="maximizing performance in web apps">
+                    <div class="blog-thumb"><img src="https://images.unsplash.com/photo-1551434678-e076c223a692?q=80&w=2340&auto=format&fit=crop" alt="News"></div>
+                    <div class="blog-body">
+                        <span class="blog-date">Januari 27, 2026</span>
+                        <h3>Maximizing Performance in Web Apps</h3>
+                        <a href="blog-performance.html" class="btn-text">Selengkapnya <i class="bi bi-arrow-right-short"></i></a>
+                    </div>
+                </article>
+                <article class="blog-card" data-title="strategic digital growth for startups">
+                    <div class="blog-thumb"><img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?q=80&w=2340&auto=format&fit=crop" alt="News"></div>
+                    <div class="blog-body">
+                        <span class="blog-date">Januari 26, 2026</span>
+                        <h3>Strategic Digital Growth for Startups</h3>
+                        <a href="blog-startup-growth.html" class="btn-text">Selengkapnya <i class="bi bi-arrow-right-short"></i></a>
+                    </div>
+                </article>
+                <article class="blog-card p2" data-title="ai impact on creative industries" style="display: none;">
+                    <div class="blog-thumb"><img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?q=80&w=2340&auto=format&fit=crop" alt="News"></div>
+                    <div class="blog-body">
+                        <span class="blog-date">Januari 20, 2026</span>
+                        <h3>AI Impact on Creative Industries</h3>
+                        <a href="#" class="btn-text">Selengkapnya <i class="bi bi-arrow-right-short"></i></a>
+                    </div>
+                </article>
+            </div>
+
+            <div class="pagination">
+                <button class="page-btn" id="prevBtn" disabled><i class="bi bi-chevron-left"></i> Prev</button>
+                <span class="page-info">Halaman <span id="pageNum">1</span> dari 2</span>
+                <button class="page-btn" id="nextBtn">Next <i class="bi bi-chevron-right"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container text-center">
+            <p>&copy; 2026 Solvorry Agency. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        const blogSearch = document.getElementById('blogSearch');
+        const blogCards = document.querySelectorAll('.blog-card');
+        const nextBtn = document.getElementById('nextBtn');
+        const prevBtn = document.getElementById('prevBtn');
+        const pageNumDisplay = document.getElementById('pageNum');
+        let currentPage = 1;
+
+        function updateBlog() {
+            const searchTerm = blogSearch.value.toLowerCase();
+            blogCards.forEach(card => {
+                const title = card.getAttribute('data-title');
+                const isMatch = title.includes(searchTerm);
+                if (searchTerm !== "") {
+                    card.style.display = isMatch ? 'block' : 'none';
+                    document.querySelector('.pagination').style.opacity = '0.3';
+                    document.querySelector('.pagination').style.pointerEvents = 'none';
+                } else {
+                    document.querySelector('.pagination').style.opacity = '1';
+                    document.querySelector('.pagination').style.pointerEvents = 'auto';
+                    if (currentPage === 1) card.style.display = card.classList.contains('p2') ? 'none' : 'block';
+                    else card.style.display = card.classList.contains('p2') ? 'block' : 'none';
+                }
+            });
+        }
+        nextBtn.onclick = () => { currentPage = 2; pageNumDisplay.innerText = "2"; nextBtn.disabled = true; prevBtn.disabled = false; updateBlog(); window.scrollTo({ top: 400, behavior: 'smooth' }); };
+        prevBtn.onclick = () => { currentPage = 1; pageNumDisplay.innerText = "1"; prevBtn.disabled = true; nextBtn.disabled = false; updateBlog(); window.scrollTo({ top: 400, behavior: 'smooth' }); };
+        blogSearch.oninput = updateBlog;
+    </script>
+</body>
+</html>
